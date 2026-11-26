@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rodel-Mobility ist jetzt Teil von Training</title>
+<title>Rodel-Mobility ist jetzt Teil von Planer</title>
 <meta name="theme-color" content="#0d1117">
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d1117;color:#e6edf3;font:16px/1.5 'Segoe UI',Roboto,system-ui,sans-serif;padding:24px;text-align:center}a{color:#6ea8fe}small{color:#9aa7b4}</style>
 </head>
 <body>
-<p><b>Rodel-Mobility</b> ist jetzt ein Bereich in <a href="../trainingsblog/#mobility">Training</a>.<br>Deine Daten sind dort schon vorhanden.<br><small>Tipp: Training als App installieren und dieses alte Symbol vom Startbildschirm entfernen.</small></p>
+<p><b>Rodel-Mobility</b> ist jetzt der Bereich <b>Training › Mobility</b> im <a id="ziel" href="../planer/app/">Planer</a>.<br>Deine Daten sind dort schon vorhanden.<br><small>Tipp: Den Planer nutzen und dieses alte Symbol vom Startbildschirm entfernen.</small></p>
 <script>
 // Alten Offline-Speicher dieser Adresse abmelden, damit nicht weiter die alte Version erscheint
 if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) {
   rs.forEach(function (r) { if (r.scope.indexOf("/Rodeln/") > -1) r.unregister(); });
 }).catch(function () {});
-location.replace("../trainingsblog/#mobility" + (location.hash && "../trainingsblog/#mobility".indexOf("#") < 0 ? location.hash : ""));
+var h = decodeURIComponent(location.hash.slice(1)), t = "training";
+t = "training/mobility";
+var ziel = "../planer/app/#" + t;
+document.getElementById("ziel").href = ziel;
+location.replace(ziel);
 </script>
 </body>
 </html>
